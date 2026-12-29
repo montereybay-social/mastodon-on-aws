@@ -67,6 +67,14 @@ Parameters:
     Description: 'Override the container image used to spin up the streaming API service.'
     Type: String
     Default: ''
+  HCaptchaSiteKey:
+    Description: 'Mastodon config HCAPTCHA_SITE_KEY, used to set a captcha for user signups (optional)'
+    Type: String
+    Default: ''
+  HCaptchaSecretKey:
+    Description: 'Mastodon config HCAPTCHA_SECRET_KEY, used to set a captch for user signups (optional'
+    Type: String
+    NoEcho: true
 Conditions:
   HasOverrideMastodonContainerImage:
     !Not [!Equals [!Ref OverrideMastodonContainerImage, '']]
@@ -242,6 +250,10 @@ Resources:
         AppEnvironment24Value: !Ref ActiveRecordEncryptionKeyDerivationSalt
         AppEnvironment25Key: 'ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY'
         AppEnvironment25Value: !Ref ActiveRecordEncryptionPrimaryKey
+        AppEnvironment26Key: 'HCAPTCHA_SITE_KEY'
+        AppEnvironment26Value: !Ref HCaptchaSiteKey
+        AppEnvironment27Key: 'HCAPTCHA_SECRET_KEY'
+        AppEnvironment27Value: !Ref HCaptchaSecretKey
         Cpu: '0.5'
         Memory: '2'
         DesiredCount: '1'
